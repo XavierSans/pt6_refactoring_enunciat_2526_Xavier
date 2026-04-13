@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="/home/xavier/Escriptori/entorns/pt6_refactoring_enunciat_2526_Xavier/src/main/java/org/entdes/JocService.java">
+<error line="5" column="5" severity="warning" message="Complexitat ciclomatica de 12 (maxim: 5). Simplifiqueu el metode." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="5" column="5" severity="warning" message="El metode te 19 linies (maxim recomanat: 15). Considereu extract method." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="5" column="26" severity="warning" message="Parametre &apos;a&apos; hauria de tenir un nom descriptiu (minim 3 caracters)." source="com.puppycrawl.tools.checkstyle.checks.naming.ParameterNameCheck"/>
+<error line="5" column="33" severity="warning" message="Parametre &apos;b&apos; hauria de tenir un nom descriptiu (minim 3 caracters)." source="com.puppycrawl.tools.checkstyle.checks.naming.ParameterNameCheck"/>
+<error line="6" column="13" severity="warning" message="Variable local &apos;r&apos; hauria de tenir un nom descriptiu (minim 3 caracters)." source="com.puppycrawl.tools.checkstyle.checks.naming.LocalVariableNameCheck"/>
+<error line="25" column="36" severity="warning" message="Parametre &apos;j&apos; hauria de tenir un nom descriptiu (minim 3 caracters)." source="com.puppycrawl.tools.checkstyle.checks.naming.ParameterNameCheck"/>
+<error line="26" column="16" severity="warning" message="Variable local &apos;n&apos; hauria de tenir un nom descriptiu (minim 3 caracters)." source="com.puppycrawl.tools.checkstyle.checks.naming.LocalVariableNameCheck"/>
+<error line="34" column="39" severity="warning" message="Parametre &apos;r&apos; hauria de tenir un nom descriptiu (minim 3 caracters)." source="com.puppycrawl.tools.checkstyle.checks.naming.ParameterNameCheck"/>
+</file>
+</checkstyle>
