@@ -2,42 +2,64 @@ package org.entdes;
 
 public class JocService {
 
-    public int jugar(int a, int b) {
-        int r = -1;
-        if (a >= 1 && a <= 3 && b >= 1 && b <= 3) {
-            if (a == b) {
-                r = 0;
-            } else {
-                if (a == 1 && b == 3) {
-                    r = 1;
-                } else if (a == 2 && b == 1) {
-                    r = 1;
-                } else if (a == 3 && b == 2) {
-                    r = 1;
-                } else {
-                    r = 2;
-                }
+
+    private static final int JUGADA_NO_VALIDA = -1;
+    private static final int EMPAT = 0;
+    private static final int GUANYA_JUGADOR_1 = 1;
+    private static final int GUANYA_JUGADOR_2 = 2;
+
+    private static final int PEDRA = 1;
+    private static final int PAPER = 2;
+    private static final int TISORES = 3;
+
+    public int jugar(int jugadaJugador1, int jugadaJugador2) {
+
+            if (!esJugadaValida(jugadaJugador1) || !esJugadaValida(jugadaJugador2)) {
+                return JUGADA_NO_VALIDA;
             }
+            if (jugadaJugador1 == jugadaJugador2) {
+                return EMPAT;
+            } 
+
+            if (guanyaJugador1(jugadaJugador1, jugadaJugador2)) {
+                return GUANYA_JUGADOR_1;
+            }
+            return GUANYA_JUGADOR_2;
+    }
+
+
+    public String getNomJugada(int jugada) {
+        if (jugada == PEDRA) {
+            return "Pedra";
+        } else if (jugada == PAPER) {
+            return "Paper";
+        } else if (jugada == TISORES) {
+            return "Tisores";
+        } else {
+            return "?";
         }
-        return r;
     }
 
-    public String getNomJugada(int j) {
-        String n = "";
-        if (j == 1) { n = "Pedra"; }
-        else if (j == 2) { n = "Paper"; }
-        else if (j == 3) { n = "Tisores"; }
-        else { n = "?"; }
-        return n;
+    public String getResultatText(int resultat) {
+        return switch (resultat) {
+            case EMPAT -> "EMPAT!";
+            case GUANYA_JUGADOR_1 -> "GUANYA JUGADOR 1!";
+            case GUANYA_JUGADOR_2 -> "GUANYA JUGADOR 2!";
+            default -> "Jugada no vàlida";
+        };
     }
 
-    public String getResultatText(int r) {
-        String txt = "";
-        if (r == 0) { txt = "EMPAT!"; }
-        else if (r == 1) { txt = "GUANYA JUGADOR 1!"; }
-        else if (r == 2) { txt = "GUANYA JUGADOR 2!"; }
-        else { txt = "Jugada no vàlida"; }
-        return txt;
+    private boolean esJugadaValida(int jugada) {
+        return jugada >= PEDRA && jugada <= TISORES;
     }
+
+private boolean guanyaJugador1(int jugadaJugador1, int jugadaJugador2) {
+    return switch (jugadaJugador1) {
+        case PEDRA -> jugadaJugador2 == TISORES;
+        case PAPER -> jugadaJugador2 == PEDRA;
+        case TISORES -> jugadaJugador2 == PAPER;
+        default -> false;
+    };
+}
 
 }
